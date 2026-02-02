@@ -637,7 +637,38 @@
         function refreshData() {
             const refreshText = document.getElementById('refresh-text');
             refreshText.innerText = "Updating...";
+            
             setTimeout(() => {
+                // 1. Update Hero Section
+                const heroTimeContainer = document.querySelector('.hero-time');
+                if(heroTimeContainer) {
+                    const newHeroTime = Math.floor(Math.random() * 10) + 1; // 1-10 min
+                    heroTimeContainer.innerHTML = `${newHeroTime}<span class="hero-unit">min</span>`;
+                }
+
+                // 2. Update List Items
+                const items = document.querySelectorAll('.transit-item');
+                items.forEach(item => {
+                    // Generate random time between 1 and 20
+                    const newTime = Math.floor(Math.random() * 20) + 1;
+                    
+                    // Update the text display
+                    const timeDisplay = item.querySelector('.arrival-time');
+                    if(timeDisplay) {
+                        timeDisplay.innerText = `${newTime} min`;
+                    }
+
+                    // Update the onclick handler so the modal matches the new time
+                    const bullet = item.querySelector('.bullet');
+                    const dest = item.querySelector('.destination');
+                    
+                    if (bullet && dest) {
+                        const line = bullet.innerText;
+                        const destination = dest.innerText;
+                        item.setAttribute('onclick', `openModal('${line}', '${destination}', '${newTime} min')`);
+                    }
+                });
+
                 refreshText.innerText = "↻ Refresh";
             }, 1000);
         }
